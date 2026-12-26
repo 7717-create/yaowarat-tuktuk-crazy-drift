@@ -114,27 +114,37 @@ h1 .b{color:#ffc4ea;text-shadow:0 0 6px #ff3dbb,0 0 28px #ff1fa8,0 0 66px rgba(2
 #load b{color:var(--gold);font-size:30px}
 @media (prefers-reduced-motion:reduce){.toast,.slip,#count span,#clock.low{animation-duration:.01s}.toast{animation:none}}
 </style>
-\n<!-- Mobile controls layer -->
-<style id="mobile-controls-style">:root{--mobile-accent:#ffc233;}
+<!-- Mobile controls layer -->
+<style id="mobile-controls-style">
+:root{--mobile-accent:#ffc233;}
 #mobile-controls{display:none}
-@media (pointer:coarse),(max-width:800px),(orientation:landscape) and (max-height:800px){
-  #mobile-controls{display:block;position:fixed;inset:0;z-index:9999;pointer-events:none;font-family:inherit;--mc-bg:rgba(9,8,18,.72);--mc-border:color-mix(in srgb,var(--mobile-accent) 72%,white 28%);--mc-glow:color-mix(in srgb,var(--mobile-accent) 24%,transparent);}
-  #mobile-controls .mc-pad{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));width:154px;height:154px;pointer-events:auto;touch-action:none;}
-  #mobile-controls button{position:absolute;display:grid;place-items:center;width:52px;height:52px;border:2px solid var(--mc-border);border-radius:16px;background:var(--mc-bg);box-shadow:0 5px 0 rgba(0,0,0,.28),0 0 18px var(--mc-glow);color:#fff;font:800 21px/1 inherit;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;}
-  #mobile-controls button:active,#mobile-controls button.mc-held{transform:translateY(3px) scale(.96);background:color-mix(in srgb,var(--mobile-accent) 35%,#111 65%);}
-  #mobile-controls .up{left:51px;top:0}.left{left:0;top:51px}.down{left:51px;top:102px}.right{left:102px;top:51px}
-  #mobile-controls .mc-actions{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:170px;height:170px;pointer-events:none;}
-  #mobile-controls .mc-actions button{pointer-events:auto;width:58px;height:58px;border-radius:50%;font-size:14px;letter-spacing:.02em;}
-  #mobile-controls .mc-primary{right:0;bottom:48px;background:color-mix(in srgb,var(--mobile-accent) 48%,#15121d 52%);font-size:20px!important}
-  #mobile-controls .mc-secondary{right:74px;bottom:0}.mc-util{right:74px;bottom:96px}.mc-dash{right:0;bottom:0}
-  #mobile-controls .mc-look{position:absolute;inset:0;pointer-events:none;touch-action:none;z-index:0;}
-  #mobile-controls .mc-label{position:absolute;left:50%;bottom:max(5px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:4px 10px;border-radius:99px;background:rgba(0,0,0,.45);color:#fff9;font-size:11px;white-space:nowrap;pointer-events:none}
-  #mobile-start{position:absolute;left:50%;top:max(64px,calc(env(safe-area-inset-top) + 46px));transform:translateX(-50%);padding:10px 20px;border:2px solid var(--mc-border);border-radius:99px;background:var(--mc-bg);color:#fff;font:800 15px/1 inherit;box-shadow:0 4px 0 #0006;pointer-events:auto;}
-  @media (orientation:landscape) and (max-height:520px){#mobile-controls .mc-pad{transform:scale(.8);transform-origin:left bottom}#mobile-controls .mc-actions{transform:scale(.8);transform-origin:right bottom}#mobile-start{top:calc(env(safe-area-inset-top) + 10px)}}
+#mobile-rotate{display:none}
+@media (pointer:coarse),(max-width:900px),(orientation:landscape) and (max-height:540px){
+  /* ขยับ HUD ด้านล่างไม่ให้โดนปุ่มควบคุมมือถือบัง */
+  #cMap{left:max(10px,env(safe-area-inset-left));top:116px;bottom:auto;width:154px;height:68px}
+  #cSpeed{right:max(10px,env(safe-area-inset-right));top:76px;bottom:auto;width:110px;height:110px}
+  #boost{left:50%!important;transform:translateX(-50%)!important;bottom:max(12px,env(safe-area-inset-bottom));width:min(200px,34vw)!important}
+  #say{bottom:86px;font-size:15px}
+  #title{overflow-y:auto}
+  #title .keys{display:none}
+  #hud:not(.hidden) ~ #mobile-controls{display:block;position:fixed;inset:0;z-index:20;pointer-events:none;font-family:inherit}
+  #mobile-controls .mc-pad{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));width:144px;height:86px;display:flex;gap:12px;align-items:center;pointer-events:auto;touch-action:none}
+  #mobile-controls .mc-pad button{position:relative;display:grid;place-items:center;width:64px;height:64px;border:2px solid #ffc233;border-radius:50%;background:linear-gradient(145deg,#251044dd,#12071edd);box-shadow:0 4px 0 rgba(0,0,0,.35),0 0 14px #ff3dbb55;color:#ffe89b;font:800 24px/1 inherit;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none}
+  #mobile-controls .mc-actions{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));width:156px;height:140px;pointer-events:none}
+  #mobile-controls .mc-actions button{position:absolute;pointer-events:auto;display:grid;place-items:center;border:2px solid #ffc233;border-radius:50%;background:linear-gradient(145deg,#251044dd,#12071edd);box-shadow:0 4px 0 rgba(0,0,0,.35);color:#ffe89b;font:800 13px/1 inherit;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none}
+  #mobile-controls button:active,#mobile-controls button.mc-held{transform:scale(.93);background:#ff3dbb;color:#fff}
+  #mobile-controls .mc-gas{right:0;bottom:0;width:68px;height:68px;background:linear-gradient(#ff4bca,#9c176f);font-size:15px}
+  #mobile-controls .mc-drift{right:0;bottom:76px;width:60px;height:60px;background:#ffc233dd;color:#1b1030}
+  #mobile-controls .mc-brake{right:76px;bottom:0;width:58px;height:58px}
+  #mobile-controls .mc-horn{right:76px;bottom:68px;width:50px;height:50px;font-size:12px}
 }
-</style>
-<style id="mobile-theme-1">:root{--mobile-accent:#ffc233;}.mc-theme-neon button{border-radius:7px;border-color:#ffc233;background:linear-gradient(145deg,#251044,#12071e);box-shadow:0 0 0 2px #ff3dbb55,0 0 18px #ff3dbb66;color:#ffe89b}.mc-theme-neon .mc-primary{border-radius:50%;background:linear-gradient(#ff4bca,#9c176f)}.mc-theme-neon .mc-actions{transform:rotate(-4deg)}</style><style id="mobile-landscape-style">#mobile-rotate{display:none}@media (orientation:portrait) and (pointer:coarse), (orientation:portrait) and (max-width:800px){#mobile-rotate{position:fixed;inset:0;z-index:10001;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,#ffc233 22%,#090712 78%),#05040b 70%);color:#fff;text-align:center;font-family:inherit}#mobile-rotate .rotate-mark{width:74px;height:74px;border:3px solid #ffc233;border-radius:22px;display:grid;place-items:center;font-size:42px;color:#ffc233;transform:rotate(-35deg);box-shadow:0 0 25px color-mix(in srgb,#ffc233 45%,transparent)}#mobile-rotate strong{font-size:clamp(20px,6vw,30px)}#mobile-rotate span{opacity:.75;font-size:14px}#mobile-controls{visibility:hidden!important;pointer-events:none!important}}@media (orientation:landscape) and (pointer:coarse){#mobile-rotate{display:none!important}}</style><style id="mobile-context-controls">@media (pointer:coarse),(max-width:800px),(orientation:landscape) and (max-height:800px){#mobile-controls .mc-pad{width:150px;height:150px;border:3px solid #ffc233;border-radius:50%;background:radial-gradient(circle,#ff3dbb22 0 34%,transparent 35%),#12071e;box-shadow:inset 0 0 0 8px #ff3dbb44,0 0 22px #ff3dbb77}#mobile-controls .mc-pad:after{content:'เลี้ยว';position:absolute;inset:0;display:grid;place-items:center;color:#ffc233;font-size:12px;opacity:.8;pointer-events:none}#mobile-controls .mc-pad button{width:58px;height:58px;border-radius:50%;background:#ff3dbb;color:#fff;z-index:1}#mobile-controls .mc-pad .up,#mobile-controls .mc-pad .down{display:none}#mobile-controls .mc-pad .left{left:4px;top:46px}#mobile-controls .mc-pad .right{right:4px;left:auto;top:46px}#mobile-controls .mc-actions{width:190px;height:190px}#mobile-controls .mc-primary{width:78px;height:78px;right:0;bottom:56px;background:#ff3dbb}#mobile-controls .mc-secondary{right:86px;bottom:0}#mobile-controls .mc-util{right:86px;bottom:108px}#mobile-controls .mc-dash{right:0;bottom:0}}</style></head>
-<body><div id="mobile-rotate" role="status" aria-live="polite"><div class="rotate-mark">↻</div><strong>หมุนจอเป็นแนวนอน</strong><span>เกม 1 ออกแบบสำหรับการเล่นแบบ Landscape</span></div>
+@media (orientation:portrait) and (pointer:coarse){
+  #mobile-rotate:not(.dismissed){position:fixed;inset:0;z-index:10001;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;background:rgba(9,7,18,.92);color:#fff;text-align:center;font-family:inherit}
+  #mobile-rotate .rotate-mark{width:68px;height:68px;border:3px solid #ffc233;border-radius:20px;display:grid;place-items:center;font-size:38px;color:#ffc233}
+  #mobile-rotate button{margin-top:6px;padding:8px 18px;border-radius:99px;border:1.5px solid #ffc233;background:rgba(255,194,51,.18);color:#ffe89b;font:600 14px/1.3 inherit;cursor:pointer}
+}
+</style></head>
+<body><div id="mobile-rotate" role="status" aria-live="polite"><div class="rotate-mark">↻</div><strong>แนะนำหมุนจอเป็นแนวนอน</strong><span>เพื่อมุมมองเต็มจอ</span><button type="button" onclick="this.parentElement.classList.add('dismissed')">เล่นแนวตั้งเลย</button></div>
 <canvas id="gl"></canvas>
 
 <div id="hud" class="hidden">
@@ -1580,12 +1590,19 @@ setCap(cap); resize(); resetGame(); setBest(); show('load', false); show('title'
 if (DEBUG) window.__g = { G, P, key, cars, waits, sim, render: () => composer.render(), renderer, scene, camera, bloom, start, gameOver, board, SND, cam, LANDMARKS, THREE, setQ: q => { ql = q; resize(); }, get ql() { return ql; }, get cap() { return { cap, tick, every }; }, setCap, composer, ground };
 requestAnimationFrame(t => { last = t; frame(t + 1); });
 </script>
-\n<div id="mobile-controls" class="mc-theme-neon" aria-label="ไฟนีออน · ปุ่มควบคุมมือถือ">
-  <div class="mc-look" aria-hidden="true"></div><div class="mc-pad" aria-label="ดริฟต์">
-   <button class="up" data-key="ArrowUp" aria-label="ดริฟต์ขึ้น">▲</button><button class="left" data-key="ArrowLeft" aria-label="ดริฟต์ซ้าย">◀</button><button class="down" data-key="ArrowDown" aria-label="ดริฟต์ลง">▼</button><button class="right" data-key="ArrowRight" aria-label="ดริฟต์ขวา">▶</button></div>
-  <div class="mc-actions" aria-label="ไฟนีออน"><button class="mc-primary" data-key="Space" aria-label="ดริฟต์">ดริฟต์</button><button class="mc-secondary" data-key="KeyE" aria-label="แตร">แตร</button><button class="mc-util" data-key="KeyF" aria-label="ไฟ">ไฟ</button><button class="mc-dash" data-key="ShiftLeft" aria-label="เบรก">เบรก</button></div>
-  <button id="mobile-start" aria-label="ออกตัว">ออกตัว</button><div class="mc-label">ไฟนีออน · ลากฉากเพื่อหมุนมุมมอง</div></div>
-<script>(()=>{const root=document.getElementById('mobile-controls');if(!root)return;const key=(code,down)=>window.dispatchEvent(new KeyboardEvent(down?'keydown':'keyup',{code,key:code==='Space'?' ':undefined,bubbles:true,cancelable:true}));root.querySelectorAll('[data-key]').forEach(btn=>{let active=false;const down=e=>{e.preventDefault();if(active)return;active=true;btn.classList.add('mc-held');btn.setPointerCapture?.(e.pointerId);key(btn.dataset.key,true)};const up=e=>{if(!active)return;active=false;btn.classList.remove('mc-held');key(btn.dataset.key,false)};btn.addEventListener('pointerdown',down);['pointerup','pointercancel','pointerleave'].forEach(n=>btn.addEventListener(n,up))});const start=document.getElementById('mobile-start');start.addEventListener('click',()=>{const b=document.querySelector('#play:not([disabled]),#start:not([disabled]),#bStart:not([disabled]),#begin:not([disabled])');if(b){start.style.display='none';b.click()}else{key('Enter',true);setTimeout(()=>key('Enter',false),60)}});document.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.target.closest('#mobile-controls'))return;root._drag=true;root._lx=e.clientX;root._ly=e.clientY;document.querySelector('canvas')?.dispatchEvent(new MouseEvent('mousedown',{bubbles:true,clientX:e.clientX,clientY:e.clientY}))},{passive:true});document.addEventListener('pointermove',e=>{if(!root._drag||e.target.closest('#mobile-controls'))return;const dx=e.clientX-root._lx,dy=e.clientY-root._ly;root._lx=e.clientX;root._ly=e.clientY;if(dx||dy)window.dispatchEvent(new MouseEvent('mousemove',{bubbles:true,movementX:dx,movementY:dy,clientX:e.clientX,clientY:e.clientY}))},{passive:true});document.addEventListener('pointerup',e=>{if(!root._drag)return;root._drag=false;document.dispatchEvent(new MouseEvent('mouseup',{bubbles:true,clientX:e.clientX,clientY:e.clientY}))},{passive:true})})();</script>
+<div id="mobile-controls" aria-label="ปุ่มควบคุมมือถือ">
+  <div class="mc-pad" aria-label="เลี้ยว">
+    <button type="button" class="left" data-key="ArrowLeft" aria-label="เลี้ยวซ้าย">◀</button>
+    <button type="button" class="right" data-key="ArrowRight" aria-label="เลี้ยวขวา">▶</button>
+  </div>
+  <div class="mc-actions" aria-label="คันเร่งและดริฟต์">
+    <button type="button" class="mc-gas" data-key="ArrowUp" aria-label="เร่ง">เร่ง</button>
+    <button type="button" class="mc-drift" data-key="Space" aria-label="ดริฟต์">ดริฟต์</button>
+    <button type="button" class="mc-brake" data-key="ArrowDown" aria-label="เบรก">เบรก</button>
+    <button type="button" class="mc-horn" data-key="KeyH" aria-label="แตร">แตร</button>
+  </div>
+</div>
+<script>(()=>{const root=document.getElementById('mobile-controls');if(!root)return;const key=(code,down)=>window.dispatchEvent(new KeyboardEvent(down?'keydown':'keyup',{code,key:code==='Space'?' ':undefined,bubbles:true,cancelable:true}));root.querySelectorAll('[data-key]').forEach(btn=>{let active=false;const down=e=>{e.preventDefault();e.stopPropagation();if(active)return;active=true;btn.classList.add('mc-held');btn.setPointerCapture?.(e.pointerId);key(btn.dataset.key,true)};const up=e=>{if(!active)return;active=false;btn.classList.remove('mc-held');key(btn.dataset.key,false)};btn.addEventListener('pointerdown',down);['pointerup','pointercancel','pointerleave'].forEach(n=>btn.addEventListener(n,up))});})();</script>
 </body>
 </html>
 
